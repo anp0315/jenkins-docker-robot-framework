@@ -11,8 +11,18 @@ pipeline {
 
         stage('Run Robot Tests') {
             steps {
-                bat 'docker run robot-demo'
+                bat 'docker run --name robot-container robot-demo'
             }
+        }
+    }
+
+    post {
+        always {
+            bat 'docker cp robot-container:/app/output.xml .'
+            bat 'docker cp robot-container:/app/log.html .'
+            bat 'docker cp robot-container:/app/report.html .'
+
+            robot outputPath: '.'
         }
     }
 }
