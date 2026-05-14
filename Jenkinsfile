@@ -11,6 +11,7 @@ pipeline {
 
         stage('Run Robot Tests') {
             steps {
+                bat 'docker rm -f robot-container || exit 0'
                 bat 'docker run --name robot-container robot-demo'
             }
         }
